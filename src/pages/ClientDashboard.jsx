@@ -36,41 +36,86 @@ function ClientDashboard() {
   const downloadInvoice = (order) => {
     const doc = new jsPDF();
 
-    doc.setFontSize(22);
-    doc.text("Nexvo Studio", 20, 20);
+    const invoiceId = `INV-${order.id.slice(0, 8).toUpperCase()}`;
+    const amount = order.budget || "Not mentioned";
+
+    doc.setFillColor(37, 99, 235);
+    doc.rect(0, 0, 210, 35, "F");
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(24);
+    doc.text("Nexvo Studio", 15, 18);
+
+    doc.setFontSize(11);
+    doc.text("Premium Design & Digital Services", 15, 27);
+
+    doc.setFontSize(18);
+    doc.text("INVOICE", 160, 18);
+
+    doc.setFontSize(10);
+    doc.text(invoiceId, 160, 27);
+
+    doc.setTextColor(15, 23, 42);
+
+    doc.setFontSize(11);
+    doc.text(`Order ID: ${order.id}`, 15, 50);
+    doc.text(`Date: ${new Date().toLocaleDateString()}`, 15, 58);
+    doc.text(`Status: ${order.status || "N/A"}`, 15, 66);
+
+    doc.setDrawColor(226, 232, 240);
+    doc.line(15, 75, 195, 75);
+
+    doc.setFontSize(14);
+    doc.text("Bill To", 15, 88);
+
+    doc.setFontSize(11);
+    doc.text(`Name: ${order.clientName || "N/A"}`, 15, 100);
+    doc.text(`Email: ${order.email || order.clientEmail || "N/A"}`, 15, 108);
+    doc.text(`Phone: ${order.phone || "N/A"}`, 15, 116);
+
+    doc.setFontSize(14);
+    doc.text("Project Summary", 15, 135);
+
+    doc.setFillColor(241, 245, 249);
+    doc.rect(15, 145, 180, 12, "F");
+
+    doc.setFontSize(11);
+    doc.text("Service", 20, 153);
+    doc.text("Project", 75, 153);
+    doc.text("Amount", 160, 153);
+
+    doc.setDrawColor(226, 232, 240);
+    doc.line(15, 157, 195, 157);
+
+    doc.text(order.service || "N/A", 20, 168);
+
+    const projectTitle = order.projectTitle || "N/A";
+    const wrappedProject = doc.splitTextToSize(projectTitle, 70);
+    doc.text(wrappedProject, 75, 168);
+
+    doc.text(`Rs. ${amount}`, 160, 168);
+
+    doc.line(15, 188, 195, 188);
+
+    doc.setFontSize(13);
+    doc.text("Total", 130, 200);
 
     doc.setFontSize(16);
-    doc.text("INVOICE", 20, 35);
+    doc.setTextColor(37, 99, 235);
+    doc.text(`Rs. ${amount}`, 160, 200);
+
+    doc.setTextColor(15, 23, 42);
 
     doc.setFontSize(11);
-    doc.text(`Invoice ID: INV-${order.id.slice(0, 8).toUpperCase()}`, 20, 50);
-    doc.text(`Order ID: ${order.id}`, 20, 60);
-    doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 70);
+    doc.text(`Deadline: ${order.deadline || "Not mentioned"}`, 15, 215);
 
-    doc.line(20, 78, 190, 78);
-
-    doc.setFontSize(13);
-    doc.text("Client Details", 20, 90);
-
-    doc.setFontSize(11);
-    doc.text(`Name: ${order.clientName || "N/A"}`, 20, 102);
-    doc.text(`Email: ${order.email || order.clientEmail || "N/A"}`, 20, 112);
-    doc.text(`Phone: ${order.phone || "N/A"}`, 20, 122);
-
-    doc.setFontSize(13);
-    doc.text("Project Details", 20, 140);
-
-    doc.setFontSize(11);
-    doc.text(`Service: ${order.service || "N/A"}`, 20, 152);
-    doc.text(`Project: ${order.projectTitle || "N/A"}`, 20, 162);
-    doc.text(`Budget: ${order.budget || "Not mentioned"}`, 20, 172);
-    doc.text(`Deadline: ${order.deadline || "Not mentioned"}`, 20, 182);
-    doc.text(`Status: ${order.status || "N/A"}`, 20, 192);
-
-    doc.line(20, 205, 190, 205);
-
-    doc.setFontSize(12);
-    doc.text("Thank you for choosing Nexvo Studio!", 20, 220);
+    doc.setFontSize(10);
+    doc.setTextColor(100, 116, 139);
+    doc.text(
+      "Thank you for choosing Nexvo Studio. We appreciate your business!",
+      15,
+      270
+    );
 
     doc.save(`invoice-${order.projectTitle || order.id}.pdf`);
   };
